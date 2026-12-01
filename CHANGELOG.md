@@ -3,7 +3,11 @@
 All notable changes to myTk are documented here.
 
 ## [Unreleased]
+### Changed
+- **`TabularData.load_tabular_data` reads the first row as column names by default** (new `header_row=0` parameter). Pass `header_row=None` for a file without a header row, as `pydatagraph_app` now does. `load_dataframe_from_tabular_data` keeps `header_row=None` as its default.
+
 ### Fixed
+- CSV files are split on commas when the first line contains one (values may then contain spaces, and spaces around commas are ignored), and on runs of whitespace otherwise. The previous separator, `[\s+,]`, split `1.5e+03` at the `+`, made an empty column for every double space, and cut values such as `Laser 1` in two.
 - `Image` with `is_rescalable` measured the wrong grid cell (row and column were swapped in `grid_bbox`), so it only scaled correctly when placed where row equals column.
 - `Image` no longer crashes when scaling rounds a dimension down to 0 pixels.
 - `Image.displayed_width` and `displayed_height` returned bound methods instead of numbers.

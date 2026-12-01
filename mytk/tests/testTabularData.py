@@ -601,21 +601,36 @@ class TestTabularDataRecordOps(unittest.TestCase):
 
 
 class TestTabularDataFromFiles(unittest.TestCase):
-    @unittest.skipUnless(_has_pandas, "pandas not available")
-    def test_dataframe_from_tabular_file_can_be_loaded(self):
-        # load_tabular_data reads without a header row, so the dataframe
-        # columns are integers; set_records_from_dataframe then fails on them
-        # ('int' object has no attribute 'startswith'). The two calls are
-        # meant to be used together.
+    def load(self, text, **kwargs):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.csv"
-            # No spaces in the values: load_tabular_data also splits on
-            # whitespace, which is a separate matter.
-            path.write_text("name,power\nL1,2\nL2,4\n")
+            path.write_text(text)
             data = TabularData()
-            frame = data.load_tabular_data(path)
+            frame = data.load_tabular_data(path, **kwargs)
             data.set_records_from_dataframe(frame)
-            self.assertEqual(data.record_count, len(frame))
+            return frame, data
+
+    @unittest.skipUnless(_has_pandas, "pandas not available")
+    def test_first_row_is_the_header_by_default(self):
+        frame, data = self.load("name,power\nL1,2\nL2,4\n")
+        self.assertEqual(list(frame.columns), ["name", "power"])
+        self.assertEqual(data.record_count, 2)
+        self.assertEqual(data.record(0)["name"], "L1")
+        self.assertEqual(data.record(1)["power"], 4)
+
+    @unittest.skipUnless(_has_pandas, "pandas not available")
+    def test_comma_separated_values_may_contain_spaces(self):
+        frame, data = self.load("name, power\nLaser 1, 2\nLaser 2, 4\n")
+        self.assertEqual(list(frame.columns), ["name", "power"])
+        self.assertEqual(data.record(0)["name"], "Laser 1")
+        self.assertEqual(data.record(1)["power"], 4)
+
+    @unittest.skipUnless(_has_pandas, "pandas not available")
+    def test_whitespace_separated_numbers_without_header(self):
+        frame, data = self.load("1.5e+03  2\n3\t4\n", header_row=None)
+        self.assertEqual(frame.shape, (2, 2))
+        self.assertEqual(data.record(0)["0"], 1500.0)
+        self.assertEqual(data.record(1)["1"], 4)
 
 
 if __name__ == "__main__":
