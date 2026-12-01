@@ -66,7 +66,7 @@ class Figure(Base):
     @figure.setter
     def figure(self, figure):
         if self._figure is not None:
-            self._figure.close()
+            self.plt.close(self._figure)
         self._figure = figure
         # HACK : For now, we need to destroy the old widget and canvas
         self.create_widget(self.parent)

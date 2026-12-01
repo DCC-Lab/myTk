@@ -168,8 +168,6 @@ class TestImageSizes(envtest.MyTkTestCase):
         tkimage = image._displayed_tkimage
         return (tkimage.width(), tkimage.height())
 
-    # Known bug: remove @expectedFailure once fixed (an unexpected success fails the run).
-    @unittest.expectedFailure
     def test_displayed_size_is_a_number(self):
         # displayed_width/displayed_height return the bound method
         # PhotoImage.width instead of calling it.
@@ -177,8 +175,6 @@ class TestImageSizes(envtest.MyTkTestCase):
         image.grid_into(self.container, row=0, column=0)
         self.assertEqual((image.displayed_width, image.displayed_height), (40, 20))
 
-    # Known bug: remove @expectedFailure once fixed (an unexpected success fails the run).
-    @unittest.expectedFailure
     def test_rescalable_image_measures_its_own_cell(self):
         # resize_image_to_fit_widget calls grid_bbox(row, column), but
         # tkinter's signature is grid_bbox(column, row): an image in a cell
@@ -200,8 +196,6 @@ class TestImageSizes(envtest.MyTkTestCase):
         self.assertGreater(side, 50)
         self.assertEqual(self.shown_size(image), (side, side))
 
-    # Known bug: remove @expectedFailure once fixed (an unexpected success fails the run).
-    @unittest.expectedFailure
     def test_rescalable_wide_image_before_layout(self):
         # Before the window is laid out the cell measures 0 and is taken as
         # 1 pixel wide; for an image wider than tall the height then rounds

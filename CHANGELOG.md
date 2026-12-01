@@ -2,6 +2,18 @@
 
 All notable changes to myTk are documented here.
 
+## [Unreleased]
+### Fixed
+- `Image` with `is_rescalable` measured the wrong grid cell (row and column were swapped in `grid_bbox`), so it only scaled correctly when placed where row equals column.
+- `Image` no longer crashes when scaling rounds a dimension down to 0 pixels.
+- `Image.displayed_width` and `displayed_height` returned bound methods instead of numbers.
+- `Dialog.showprogress` showed an error dialog without a message; it now shows an info `SimpleDialog` with the message.
+- A `Dialog` with an empty body no longer fails when laying out its buttons (`columnspan=0`).
+- `URLLabel` passed itself as the label text.
+- The error printed when a function scheduled on the main thread fails now names the function and its arguments.
+- `TabularData.set_records_from_dataframe` failed on DataFrames with non-string column names (for example after `load_tabular_data` without a header).
+- Replacing `Figure.figure` called `Figure.close()`, which does not exist in matplotlib; the old figure is now closed with `pyplot.close`.
+
 ## [1.10.0]
 ### Changed
 - **Simple requests are now answered before a widget is placed.** myTk creates the Tk widget on placement (`grid_into`, `pack_into`, `place_into`); until now, reading or setting a state before that raised an exception. States (`is_disabled`, `is_enabled`, `is_selected`, `Button.is_default`) and options (`width`, `height`, `Slider.minimum`/`maximum`, `IntEntry.minimum`/`maximum`/`increment`, `Entry.character_width`, `Box.label`) set before placement are remembered and applied when the widget is created. Once the widget exists it remains the single source of truth.

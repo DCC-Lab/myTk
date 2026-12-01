@@ -191,7 +191,7 @@ class App(Bindable, EventCapable):
                 pass
             except Exception as e:
                 print(
-                    "Unable to call scheduled function {fct} with arguments {args}:",
+                    f"Unable to call scheduled function {getattr(f, '__name__', f)} with arguments {args}:",
                     e,
                 )
 
