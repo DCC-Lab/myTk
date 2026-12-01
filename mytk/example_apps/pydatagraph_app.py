@@ -205,7 +205,7 @@ class PyDatagraphApp(App):
 
     def load_data(self, filepath):
         try:
-            df = self.data_source.load_tabular_data(filepath)
+            df = self.data_source.load_tabular_data(filepath, header_row=None)
         except TabularData.UnrecognizedFileFormatError:
             diag=Dialog.showerror(
                 title="Unknown file format",

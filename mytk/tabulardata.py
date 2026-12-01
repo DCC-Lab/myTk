@@ -386,12 +386,22 @@ class TabularData(Bindable):
         with open(filepath, "w") as fp:
             json.dump(records, fp, indent=4, ensure_ascii=False)
 
-    def load_tabular_data(self, filepath):
-        """Load tabular data from a CSV or Excel file and return a DataFrame."""
-        return self.load_dataframe_from_tabular_data(filepath)
+    def load_tabular_data(self, filepath, header_row=0):
+        """Load tabular data from a CSV or Excel file and return a DataFrame.
+
+        By default the first row holds the column names. Pass
+        ``header_row=None`` for a file without a header row: columns are then
+        numbered 0, 1, 2...
+        """
+        return self.load_dataframe_from_tabular_data(filepath, header_row=header_row)
 
     def load_dataframe_from_tabular_data(self, filepath, header_row=None):
-        """Load a CSV or Excel file into a pandas DataFrame."""
+        """Load a CSV or Excel file into a pandas DataFrame.
+
+        A ``.csv`` file whose first line contains a comma is split on commas
+        (spaces around them are ignored, values may contain spaces). Otherwise
+        it is split on runs of whitespace, as in plain numeric data files.
+        """
         filepath = Path(filepath)
         if filepath.suffix not in (".csv", ".xls", ".xlsx"):
             raise TabularData.UnrecognizedFileFormatError(f"Format not recognized: {filepath}")
@@ -399,8 +409,11 @@ class TabularData(Bindable):
         import pandas
 
         if filepath.suffix == ".csv":
+            with open(filepath, encoding="utf-8", errors="replace") as fp:
+                first_line = fp.readline()
+            separator = r"\s*,\s*" if "," in first_line else r"\s+"
             df = pandas.read_csv(
-                filepath, sep=r"[\s+,]", header=header_row, engine="python"
+                filepath, sep=separator, header=header_row, engine="python"
             )
         else:
             df = pandas.read_excel(filepath, header=header_row)
