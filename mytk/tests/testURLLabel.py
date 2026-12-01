@@ -79,8 +79,6 @@ class TestURLLabel(envtest.MyTkTestCase):
 
 
 class TestURLLabelArguments(envtest.MyTkTestCase):
-    # Known bug: remove @expectedFailure once fixed (an unexpected success fails the run).
-    @unittest.expectedFailure
     def test_text_argument_is_not_taken_as_wrapping(self):
         # URLLabel.__init__ calls super().__init__(self, text): self becomes
         # Label's text and the text becomes Label's wrapping flag.

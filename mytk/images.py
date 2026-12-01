@@ -42,14 +42,14 @@ class Image(Base):
     def displayed_width(self):
         """The width of the currently displayed image in pixels."""
         if self._displayed_tkimage is not None:
-            return self._displayed_tkimage.width
+            return self._displayed_tkimage.width()
         return None
 
     @property
     def displayed_height(self):
         """The height of the currently displayed image in pixels."""
         if self._displayed_tkimage is not None:
-            return self._displayed_tkimage.height
+            return self._displayed_tkimage.height()
         return None
 
     def is_environment_valid(self):
@@ -142,7 +142,7 @@ class Image(Base):
             )
 
         (_, _, width, height) = self.parent.widget.grid_bbox(
-            self.parent_grid_cell["row"], self.parent_grid_cell["column"]
+            column=self.parent_grid_cell["column"], row=self.parent_grid_cell["row"]
         )
         # It is possible that the cell has no width and height when image is placed. It will then scale a second time
         if width <= 0:
@@ -152,9 +152,9 @@ class Image(Base):
 
         current_aspect_ratio = self.pil_image.width / self.pil_image.height
         if width / current_aspect_ratio <= height:
-            height = int(width / current_aspect_ratio)
+            height = max(1, int(width / current_aspect_ratio))
         else:
-            width = int(height * current_aspect_ratio)
+            width = max(1, int(height * current_aspect_ratio))
 
         if self.pil_image.width != width or self.pil_image.height != height:
             self.update_display(self.scaled_image(width, height))

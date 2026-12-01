@@ -59,8 +59,8 @@ class Dialog(Base):
     @classmethod
     def showprogress(cls, message, title="Info", auto_click=(None, None)):
         """Show a progress dialog with the given message."""
-        diag = Dialog(
-            dialog_type="error", title=title, message=message, auto_click=auto_click
+        diag = SimpleDialog(
+            dialog_type="info", title=title, message=message, auto_click=auto_click
         )
         return diag.run()
 
@@ -135,7 +135,7 @@ class Dialog(Base):
             widget=self.widget,
             column=0,
             row=rows,
-            columnspan=cols,
+            columnspan=max(cols, 1),
             pady=10,
             padx=10,
             sticky="sew",

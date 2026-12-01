@@ -45,7 +45,7 @@ class URLLabel(Label):
     """A clickable label that opens a URL in the default web browser."""
 
     def __init__(self, url=None, text=None):
-        super().__init__(self, text)
+        super().__init__(text)
         self.url = url
         if text is None:
             text = url

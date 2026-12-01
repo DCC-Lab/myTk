@@ -411,5 +411,5 @@ class TabularData(Bindable):
         """Populate the data source from a pandas DataFrame."""
         with PostponeChangeCalls(self):
             for row in df.to_dict(orient="records"):
-                self.append_record(row)
+                self.append_record({str(k): v for k, v in row.items()})
 

@@ -601,8 +601,6 @@ class TestTabularDataRecordOps(unittest.TestCase):
 
 
 class TestTabularDataFromFiles(unittest.TestCase):
-    # Known bug: remove @expectedFailure once fixed (an unexpected success fails the run).
-    @unittest.expectedFailure
     @unittest.skipUnless(_has_pandas, "pandas not available")
     def test_dataframe_from_tabular_file_can_be_loaded(self):
         # load_tabular_data reads without a header row, so the dataframe
